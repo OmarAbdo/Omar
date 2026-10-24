@@ -2,6 +2,12 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "./create-rule.ts";
 
 const VERBS = [
+  "summarize",
+  "show",
+  "rank",
+  "open",
+  "compact",
+  "classify",
   "add",
   "apply",
   "are",

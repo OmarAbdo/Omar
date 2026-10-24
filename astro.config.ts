@@ -13,6 +13,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.endsWith("/stats/"),
       i18n: { defaultLocale: "en", locales: { en: "en", de: "de", ar: "ar" } },
     }),
   ],

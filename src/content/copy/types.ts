@@ -77,6 +77,7 @@ export interface ChromeCopy {
   readonly languageLabel: string;
   readonly role: string;
   readonly city: string;
+  readonly privacy: string;
 }
 
 export interface SiteCopy {

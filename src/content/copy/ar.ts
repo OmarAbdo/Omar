@@ -15,6 +15,7 @@ export const ar: SiteCopy = {
     languageLabel: "اللغة",
     role: "مهندس برمجيات أول",
     city: "برلين",
+    privacy: "الخصوصية",
   },
   home: {
     meta: {

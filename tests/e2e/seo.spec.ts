@@ -99,6 +99,12 @@ test("every redirect from the old site lands on a page that exists", async ({ re
   expect(statuses.filter((entry) => entry.status !== 200)).toEqual([]);
 });
 
+test("the private stats dashboard is neither indexed nor in the sitemap", async ({ page }) => {
+  expect(SITE_PAGES).not.toContain("/stats/");
+  await page.goto("/stats/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+});
+
 test("unknown pages answer 404 and are not indexed", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist/");
   expect(response?.status()).toBe(404);

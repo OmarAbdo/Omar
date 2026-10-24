@@ -15,6 +15,7 @@ export const de: SiteCopy = {
     languageLabel: "Sprache",
     role: "Senior Software Engineer",
     city: "Berlin",
+    privacy: "Datenschutz",
   },
   home: {
     meta: {

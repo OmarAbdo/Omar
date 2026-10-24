@@ -15,6 +15,11 @@
       "rule": "quality/message-chain",
       "files": ["src/content.config.ts"],
       "reason": "Zod's schema builder is fluent: every call returns the same schema object, so z.number().int().positive() walks through nothing."
+    },
+    {
+      "rule": "functional/immutable-data",
+      "files": ["src/scripts/**", "src/server/analytics/key-value-store.ts"],
+      "reason": "Browser scripts change the DOM, and the in-memory test store is state by definition. Neither holds domain logic, which stays immutable in src/lib."
     }
   ],
   "structure": [],

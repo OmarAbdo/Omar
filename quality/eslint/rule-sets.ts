@@ -23,7 +23,11 @@ const sizeRules: Linter.RulesRecord = {
   "no-param-reassign": ["error", { props: true }],
   "id-length": [
     "error",
-    { min: 3, properties: "never", exceptions: ["_", "id", "en", "de", "ar", "to", "x", "y"] },
+    {
+      min: 3,
+      properties: "never",
+      exceptions: ["_", "id", "ip", "en", "de", "ar", "to", "x", "y"],
+    },
   ],
   "no-restricted-syntax": [
     "error",

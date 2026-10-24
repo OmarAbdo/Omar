@@ -1,5 +1,6 @@
 ---
 import type { ChromeCopy } from "../../content/copy/types.ts";
+import { PRIVACY_PATH } from "../../content/pages/privacy-page.ts";
 
 interface Props {
   readonly chrome: ChromeCopy;
@@ -16,6 +17,9 @@ const year = new Date().getFullYear();
   <span>
     {chrome.role} · {chrome.city}
   </span>
+  <a href={PRIVACY_PATH} hreflang="en">
+    {chrome.privacy}
+  </a>
 </footer>
 
 <style>
