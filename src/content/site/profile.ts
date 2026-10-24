@@ -14,7 +14,7 @@ export const CONTACT = {
   linkedinUrl: LINKEDIN_URL,
   githubUrl: GITHUB_URL,
   whatsappUrl: parseAbsoluteUrl("https://wa.me/491629082097"),
-  cvPath: parseSitePath("/Omar-Abdou-CV.pdf"),
+  cvPath: parseSitePath("/Omar-Abdo-CV.pdf"),
 } as const;
 
 export const PROFILE: PersonProfile = {

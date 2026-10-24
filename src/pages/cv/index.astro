@@ -1,0 +1,170 @@
+---
+import CvSection from "../../components/cv/CvSection.astro";
+import {
+  CV_EDUCATION,
+  CV_EXPERIENCE,
+  CV_HEADLINE,
+  CV_PROJECTS,
+  CV_SKILLS,
+} from "../../content/cv.ts";
+import { buildCvFrame, CV_COPY } from "../../content/pages/cv-page.ts";
+import { CONTACT, SITE_URL } from "../../content/site/profile.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const website = SITE_URL.replace("https://", "").replace(/\/$/u, "");
+---
+
+<BaseLayout frame={buildCvFrame()}>
+  <article class="cv">
+    <header class="cv-head">
+      <h1 class="cv-name">
+        {CV_HEADLINE.name}
+        <span class="dot" aria-hidden="true">
+          .
+        </span>
+      </h1>
+      <p class="cv-title">{CV_HEADLINE.title}</p>
+      <p class="contact">
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <span>{CV_HEADLINE.phone}</span>
+        <span>{CV_HEADLINE.city}</span>
+        <a href={SITE_URL}>{website}</a>
+        <a href={CONTACT.linkedinUrl}>linkedin.com/in/omar-abdo</a>
+        <a href={CONTACT.githubUrl}>github.com/OmarAbdo</a>
+      </p>
+      <a class="download underline" href={CONTACT.cvPath}>
+        {CV_COPY.download} ↓
+      </a>
+    </header>
+    <p class="summary">{CV_HEADLINE.summary}</p>
+    <CvSection title={CV_COPY.experience} entries={CV_EXPERIENCE} />
+    <CvSection title={CV_COPY.projects} entries={CV_PROJECTS} />
+    <CvSection title={CV_COPY.education} entries={CV_EDUCATION} />
+    <section class="cv-section">
+      <h2 class="cv-heading">{CV_COPY.skills}</h2>
+      <dl class="skills">
+        {CV_SKILLS.map((group) => (
+          <div>
+            <dt>{group.group}</dt>
+            <dd>{group.skills}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .cv {
+    max-width: 860px;
+    padding: 48px var(--gutter) 88px;
+  }
+
+  .cv-name {
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+    font-stretch: 125%;
+  }
+
+  .dot {
+    color: var(--signal);
+  }
+
+  .cv-title {
+    margin-block-start: 14px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-block-start: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .contact a {
+    padding-block: 6px;
+  }
+
+  .download {
+    display: inline-block;
+    margin-block-start: 12px;
+    padding-block: 10px;
+    font-weight: 700;
+  }
+
+  .summary {
+    margin-block: 28px 8px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .cv :global(.cv-section) {
+    margin-block-start: 36px;
+  }
+
+  .cv :global(.cv-heading) {
+    margin-block-end: 6px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    font-stretch: 112%;
+  }
+
+  .skills div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 4px 20px;
+    padding-block: 10px;
+    border-block-start: 1px solid var(--rule);
+    font-size: 15px;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .skills div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media print {
+    .cv {
+      max-width: none;
+      padding: 0;
+    }
+
+    .cv-name {
+      font-size: 44px;
+    }
+
+    .download {
+      display: none;
+    }
+
+    .summary {
+      font-size: 13px;
+    }
+
+    .cv :global(.cv-section) {
+      margin-block-start: 18px;
+    }
+
+    .cv :global(.cv-heading) {
+      font-size: 18px;
+    }
+  }
+</style>

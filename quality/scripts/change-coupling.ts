@@ -14,9 +14,12 @@ const listCommits = (): readonly (readonly string[])[] =>
     .split("\0")
     .map((block) => block.split("\n").filter((line) => line.trim().length > 0 && existsSync(line)));
 
-const listChangedFiles = (): readonly string[] => {
+const listModifiedFiles = (): readonly string[] => {
   const base = runGit(["merge-base", "origin/main", "HEAD"]).trim();
-  return runGit(["diff", "--name-only", base, "HEAD"]).split("\n").filter(Boolean);
+  // Only edits to existing files count: creating a module is not shotgun surgery, editing four is.
+  return runGit(["diff", "--name-only", "--diff-filter=M", base, "HEAD"])
+    .split(/\r?\n/u)
+    .filter(Boolean);
 };
 
 const isExcepted = (files: readonly string[]): boolean =>
@@ -25,7 +28,7 @@ const isExcepted = (files: readonly string[]): boolean =>
   );
 
 const coupled = findCoupledPairs(listCommits()).filter((pair) => !isExcepted(pair.files));
-const changed = listChangedFiles();
+const changed = listModifiedFiles();
 const isScattered = isScatteredChange(changed);
 
 console.log(

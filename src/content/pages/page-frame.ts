@@ -1,5 +1,5 @@
 import type { Locale } from "../../lib/i18n/locale.ts";
-import { buildPageHead, type PageHead } from "../../lib/seo/page-head.ts";
+import { buildPageHead, type PageAddress, type PageHead } from "../../lib/seo/page-head.ts";
 import { buildPersonJsonLd, serializeJsonLd } from "../../lib/seo/person-json-ld.ts";
 import type { SitePath } from "../../lib/url/site-path.ts";
 import { readCopy } from "../copy/index.ts";
@@ -16,11 +16,23 @@ export interface PageFrame {
   readonly isIndexable: boolean;
 }
 
-export const buildPageFrame = (locale: Locale, path: SitePath, meta: PageMetaCopy): PageFrame => ({
-  locale,
-  path,
-  head: buildPageHead({ locale, path, title: meta.title, description: meta.description }, SITE_URL),
-  chrome: readCopy(locale).chrome,
-  jsonLd: serializeJsonLd(buildPersonJsonLd(PROFILE, SITE_URL)),
-  isIndexable: true,
-});
+/** `locales`: the languages this page exists in. Writing, case studies and the CV are English only. */
+export interface PageFrameInput extends PageAddress {
+  readonly meta: PageMetaCopy;
+  readonly structuredData: readonly Readonly<Record<string, unknown>>[];
+}
+
+export const buildPageFrame = (input: PageFrameInput): PageFrame => {
+  const { locale, path, meta, locales } = input;
+  return {
+    locale,
+    path,
+    head: buildPageHead(
+      { locale, path, title: meta.title, description: meta.description, locales },
+      SITE_URL,
+    ),
+    chrome: readCopy(locale).chrome,
+    jsonLd: serializeJsonLd([buildPersonJsonLd(PROFILE, SITE_URL), ...input.structuredData]),
+    isIndexable: true,
+  };
+};

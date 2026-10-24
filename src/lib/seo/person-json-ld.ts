@@ -25,6 +25,6 @@ export const buildPersonJsonLd = (
   address: { "@type": "PostalAddress", addressLocality: person.city },
 });
 
-/** JSON for a <script type="application/ld+json"> block; "<" is escaped so content can't end the tag. */
-export const serializeJsonLd = (document: Readonly<Record<string, unknown>>): string =>
-  JSON.stringify(document).replaceAll("<", String.raw`\u003c`);
+/** JSON for a <script type="application/ld+json"> block (a list of documents); "<" is escaped so content can't end the tag. */
+export const serializeJsonLd = (documents: readonly Readonly<Record<string, unknown>>[]): string =>
+  JSON.stringify(documents).replaceAll("<", String.raw`\u003c`);

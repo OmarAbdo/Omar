@@ -14,8 +14,13 @@ export const localizePath = (locale: Locale, path: SitePath): SitePath =>
 const toAbsolute = (site: AbsoluteUrl, path: SitePath): AbsoluteUrl =>
   parseAbsoluteUrl(new URL(path, site).href);
 
-export const listAlternates = (path: SitePath, site: AbsoluteUrl): readonly Alternate[] => [
-  ...LOCALES.map((locale) => ({
+/** The languages a page exists in, plus x-default (always the English page). */
+export const listAlternates = (
+  path: SitePath,
+  site: AbsoluteUrl,
+  locales: readonly Locale[] = LOCALES,
+): readonly Alternate[] => [
+  ...locales.map((locale) => ({
     hreflang: locale,
     href: toAbsolute(site, localizePath(locale, path)),
   })),

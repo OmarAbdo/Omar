@@ -141,3 +141,157 @@ html[lang="ar"] .section-title {
     animation: none !important;
   }
 }
+
+/* Code highlighting: Shiki writes both themes as CSS variables, the visitor's scheme picks one. */
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+/* Long-form text: articles and case studies. */
+.prose {
+  margin-block-start: 36px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.prose h2 {
+  margin-block: 48px 14px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-stretch: 112%;
+}
+
+.prose h3 {
+  margin-block: 32px 10px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+  margin-block-end: 20px;
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: 22px;
+}
+
+.prose ul {
+  list-style: square;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li {
+  margin-block-end: 8px;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--signal);
+  font-weight: 600;
+}
+
+.prose code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.prose :not(pre) > code {
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--rule) 25%, transparent);
+}
+
+.prose pre {
+  padding: 18px 20px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 28px 8px;
+}
+
+.prose em {
+  color: var(--ink-soft);
+}
+
+.prose hr {
+  margin-block: 40px;
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.prose table {
+  width: 100%;
+  margin-block-end: 24px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px 10px 0;
+  border-block-end: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 700;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  :root {
+    --paper: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #2a2a2a;
+    --muted: #4a4a4a;
+    --rule: #0a0a0a;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  /* !important beats the components' scoped display rules. */
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+}

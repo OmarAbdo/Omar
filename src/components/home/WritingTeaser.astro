@@ -1,0 +1,49 @@
+---
+import ArticleList from "../writing/ArticleList.astro";
+import type { WritingTeaserCopy } from "../../content/copy/types.ts";
+import type { ArticleListItem } from "../../content/pages/article-list.ts";
+import { WRITING_COPY, WRITING_PATH } from "../../content/pages/writing-pages.ts";
+import type { Locale } from "../../lib/i18n/locale.ts";
+
+interface Props {
+  readonly writing: WritingTeaserCopy;
+  readonly items: readonly ArticleListItem[];
+  readonly locale: Locale;
+}
+
+const { writing, items, locale } = Astro.props;
+---
+
+<section id="writing" class="section" aria-labelledby="writing-title">
+  <div class="heading">
+    <h2 id="writing-title" class="section-title">
+      {writing.heading}
+    </h2>
+    {writing.languageNote !== null && <span class="note">{writing.languageNote}</span>}
+  </div>
+  <ArticleList items={items} locale={locale} minutesLabel={WRITING_COPY.readingTime} />
+  <a class="all underline" href={WRITING_PATH} hreflang="en">
+    {writing.allLink} →
+  </a>
+</section>
+
+<style>
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+  }
+
+  .note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .all {
+    display: inline-block;
+    margin-block-start: 24px;
+    padding-block: 10px;
+    font-weight: 700;
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import type { PageFrame } from "../../content/pages/page-frame.ts";
-import { LOCALE_META, LOCALES } from "../../lib/i18n/locale.ts";
+import { buildLanguageLinks, buildNavLinks } from "../../content/pages/site-nav.ts";
 import { localizePath } from "../../lib/i18n/paths.ts";
 import { parseSitePath } from "../../lib/url/site-path.ts";
 
@@ -8,19 +8,10 @@ interface Props {
   readonly frame: PageFrame;
 }
 
-const { locale, path, chrome } = Astro.props.frame;
+const { locale, path, chrome, head } = Astro.props.frame;
 const homePath = localizePath(locale, parseSitePath("/"));
-const sections = [
-  { anchor: "work", label: chrome.nav.work },
-  { anchor: "projects", label: chrome.nav.projects },
-  { anchor: "contact", label: chrome.nav.contact },
-];
-const languages = LOCALES.map((code) => ({
-  code,
-  href: localizePath(code, path),
-  label: LOCALE_META[code].shortLabel,
-  current: code === locale ? ("page" as const) : undefined,
-}));
+const navLinks = buildNavLinks(locale, chrome.nav);
+const languages = buildLanguageLinks(locale, path, head.alternates);
 ---
 
 <header class="site-header">
@@ -31,9 +22,15 @@ const languages = LOCALES.map((code) => ({
     {chrome.role}, {chrome.city}
   </span>
   <nav class="sections" aria-label={chrome.nav.label}>
-    {sections.map((section) => (
-      <a href={`${homePath}#${section.anchor}`}>{section.label}</a>
-    ))}
+    {navLinks.map((link) =>
+      link.lang === locale ? (
+        <a href={link.href}>{link.label}</a>
+      ) : (
+        <a href={link.href} hreflang={link.lang}>
+          {link.label}
+        </a>
+      ),
+    )}
   </nav>
   <nav class="languages" aria-label={chrome.languageLabel}>
     {languages.map((language) => (
@@ -41,7 +38,7 @@ const languages = LOCALES.map((code) => ({
         href={language.href}
         hreflang={language.code}
         lang={language.code}
-        aria-current={language.current}
+        aria-current={language.isCurrent ? "page" : undefined}
       >
         {language.label}
       </a>

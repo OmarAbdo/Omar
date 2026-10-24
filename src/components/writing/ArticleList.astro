@@ -1,0 +1,88 @@
+---
+import type { ArticleListItem } from "../../content/pages/article-list.ts";
+import type { Locale } from "../../lib/i18n/locale.ts";
+import { formatMonthYear } from "../../lib/text/format-date.ts";
+
+interface Props {
+  readonly items: readonly ArticleListItem[];
+  readonly locale: Locale;
+  readonly minutesLabel: string;
+}
+
+const { items, locale, minutesLabel } = Astro.props;
+const rows = items.map((item) => ({
+  ...item,
+  date: formatMonthYear(item.article.published, locale),
+}));
+---
+
+<ol class="ruled-list articles">
+  {rows.map((row) => (
+    <li>
+      <a href={row.href} lang="en" hreflang="en" class="row">
+        <span class="title">{row.article.title}</span>
+        <span class="description">{row.article.description}</span>
+        <span class="meta">
+          {row.seriesLabel !== null && <span lang="en">{row.seriesLabel}</span>}
+          <span>{row.date}</span>
+          <span>
+            {row.minutes} {minutesLabel}
+          </span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 6px 32px;
+    padding-block: 22px;
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .description {
+    grid-column: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .meta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: end;
+  }
+
+  .row:hover .title {
+    color: var(--signal-text);
+  }
+
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .meta {
+      grid-column: 1;
+      grid-row: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      text-align: start;
+    }
+  }
+</style>

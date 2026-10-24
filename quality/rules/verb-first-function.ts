@@ -32,6 +32,7 @@ const VERBS = [
   "hash",
   "is",
   "join",
+  "lint",
   "list",
   "load",
   "localize",
@@ -71,6 +72,7 @@ const VERBS = [
   "update",
   "validate",
   "verify",
+  "wait",
   "wrap",
   "write",
 ];

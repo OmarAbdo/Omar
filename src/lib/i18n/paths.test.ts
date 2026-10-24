@@ -21,6 +21,13 @@ test("alternates name every language and point x-default to English", () => {
   ]);
 });
 
+test("an English-only page lists only English and x-default", () => {
+  expect(listAlternates(parseSitePath("/cv/"), site, ["en"])).toEqual([
+    { hreflang: "en", href: "https://omar-abdo.com/cv/" },
+    { hreflang: "x-default", href: "https://omar-abdo.com/cv/" },
+  ]);
+});
+
 test("route params map to locales and back", () => {
   expect(resolveLocaleParam(undefined)).toBe("en");
   expect(resolveLocaleParam("ar")).toBe("ar");

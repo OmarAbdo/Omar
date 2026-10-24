@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Raft server state transitions: a server starts as Follower, becomes Candidate on election timeout, becomes Leader on winning a majority of votes, and any server steps down to Follower when it discovers a higher term.">
   <defs>
     <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-      <path d="M0 0 L9 4.5 L0 9 z" fill="#d4a24e"/>
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#ff4f00"/>
     </marker>
     <style>
       .node{fill:#f7f7f8;stroke:#e2e2e6;stroke-width:1.5;}
-      .lead{fill:#fbf4e6;stroke:#d4a24e;stroke-width:1.5;}
+      .lead{fill:#fbf4e6;stroke:#ff4f00;stroke-width:1.5;}
       .t{fill:#1a1c22;}
       .m{fill:#6b7280;}
-      .edge{stroke:#d4a24e;stroke-width:1.8;fill:none;}
+      .edge{stroke:#ff4f00;stroke-width:1.8;fill:none;}
       @media (prefers-color-scheme: dark){
         .node{fill:#15171c;stroke:#2a2d35;}
-        .lead{fill:#221c10;stroke:#d4a24e;}
+        .lead{fill:#221c10;stroke:#ff4f00;}
         .t{fill:#e8e8ea;}
         .m{fill:#9aa0aa;}
       }

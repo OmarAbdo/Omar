@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { parseSitePath, type SitePath } from "../../src/lib/url/site-path.ts";
 import { readLocaleOfPath, SITE_PAGES } from "./site-pages.ts";
@@ -55,12 +56,13 @@ SITE_PAGES.forEach((path) => {
     expect(await readMeta(page, 'link[rel="canonical"]', "href")).toBe(`${SITE}${path}`);
     expect(await readMeta(page, 'meta[property="og:url"]', "content")).toBe(`${SITE}${path}`);
     const hreflangs = await readAttributes(page, 'link[rel="alternate"][hreflang]', "hreflang");
-    expect(hreflangs.toSorted((first, second) => first.localeCompare(second))).toEqual([
-      "ar",
-      "de",
-      "en",
-      "x-default",
-    ]);
+    expect(hreflangs).toEqual(expect.arrayContaining([locale, "x-default"]));
+    const alternateUrls = await readAttributes(page, 'link[rel="alternate"][hreflang]', "href");
+    expect(
+      alternateUrls
+        .map((href) => new URL(href).pathname)
+        .filter((other) => !SITE_PAGES.includes(other)),
+    ).toEqual([]);
     const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
     expect(isJson(jsonLd ?? "")).toBe(true);
   });
@@ -85,6 +87,16 @@ test("titles and descriptions are unique across pages", async ({ page }) => {
     ];
   }, Promise.resolve([]));
   expect(new Set(heads).size).toBe(heads.length);
+});
+
+test("every redirect from the old site lands on a page that exists", async ({ request }) => {
+  const targets = readFileSync("public/_redirects", "utf8")
+    .split(/\r?\n/u)
+    .filter((line) => line.startsWith("/"))
+    .map((line) => line.split(/\s+/u)[1] ?? "")
+    .map((target) => parseSitePath(target.split("#")[0] ?? ""));
+  const statuses = await Promise.all(targets.map(async (target) => readStatus(request, target)));
+  expect(statuses.filter((entry) => entry.status !== 200)).toEqual([]);
 });
 
 test("unknown pages answer 404 and are not indexed", async ({ page }) => {

@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import ArticleList from "../../components/writing/ArticleList.astro";
+import { listArticles } from "../../content/pages/article-entries.ts";
+import { buildWritingIndexFrame, WRITING_COPY } from "../../content/pages/writing-pages.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const items = listArticles(await getCollection("writing"));
+---
+
+<BaseLayout frame={buildWritingIndexFrame()}>
+  <section class="section">
+    <h1 class="section-title">{WRITING_COPY.heading}</h1>
+    <p class="intro">{WRITING_COPY.intro}</p>
+    <ArticleList items={items} locale="en" minutesLabel={WRITING_COPY.readingTime} />
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: 36em;
+    margin-block-end: 36px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+</style>

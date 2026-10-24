@@ -1,5 +1,6 @@
 ---
 import type { ListSectionCopy, ProjectEntryCopy } from "../../content/copy/types.ts";
+import { buildCaseStudyPath } from "../../content/pages/case-study-pages.ts";
 import { PROJECT_FACTS, PROJECT_IDS, type ProjectId } from "../../content/projects.ts";
 
 interface Props {
@@ -11,6 +12,7 @@ const cards = PROJECT_IDS.map((id) => ({
   id,
   facts: PROJECT_FACTS[id],
   entry: projects.entries[id],
+  caseStudyPath: buildCaseStudyPath(id),
 }));
 ---
 
@@ -22,16 +24,23 @@ const cards = PROJECT_IDS.map((id) => ({
     {cards.map((card) => (
       <li class="card">
         <p class="top">
-          <span class="name ltr-island">{card.facts.name}</span>
+          <a class="name ltr-island" href={card.caseStudyPath} hreflang="en">
+            {card.facts.name}
+          </a>
           <span class="stack ltr-island">{card.facts.stack}</span>
         </p>
         <p class="tagline">{card.entry.tagline}</p>
         <p class="summary">{card.entry.summary}</p>
         <p class="bottom">
           <span class="proof">{card.entry.proof}</span>
-          <a class="underline" href={card.facts.repoUrl}>
-            {projects.linkLabel} <span aria-hidden="true">↗</span>
-          </a>
+          <span class="links">
+            <a class="underline" href={card.caseStudyPath} hreflang="en">
+              {projects.linkLabel} <span aria-hidden="true">→</span>
+            </a>
+            <a class="underline" href={card.facts.repoUrl}>
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </span>
         </p>
       </li>
     ))}
@@ -97,6 +106,12 @@ const cards = PROJECT_IDS.map((id) => ({
   .proof {
     color: var(--signal-text);
     font-weight: 600;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
   }
 
   .bottom a {

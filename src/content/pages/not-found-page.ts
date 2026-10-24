@@ -7,9 +7,15 @@ export const NOT_FOUND_COPY = {
 } as const;
 
 export const buildNotFoundFrame = (): PageFrame => ({
-  ...buildPageFrame("en", parseSitePath("/404/"), {
-    title: "Page not found · Omar Abdo",
-    description: "This page does not exist on omar-abdo.com.",
+  ...buildPageFrame({
+    locale: "en",
+    path: parseSitePath("/404/"),
+    meta: {
+      title: "Page not found · Omar Abdo",
+      description: "This page does not exist on omar-abdo.com.",
+    },
+    locales: ["en"],
+    structuredData: [],
   }),
   isIndexable: false,
 });

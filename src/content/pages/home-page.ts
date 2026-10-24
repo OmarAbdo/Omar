@@ -1,4 +1,4 @@
-import type { Locale } from "../../lib/i18n/locale.ts";
+import { LOCALES, type Locale } from "../../lib/i18n/locale.ts";
 import { parseSitePath } from "../../lib/url/site-path.ts";
 import { readCopy } from "../copy/index.ts";
 import type { HomeCopy } from "../copy/types.ts";
@@ -13,5 +13,12 @@ export interface HomePage {
 
 export const buildHomePage = (locale: Locale): HomePage => {
   const { home } = readCopy(locale);
-  return { frame: buildPageFrame(locale, HOME_PATH, home.meta), home };
+  const frame = buildPageFrame({
+    locale,
+    path: HOME_PATH,
+    meta: home.meta,
+    locales: LOCALES,
+    structuredData: [],
+  });
+  return { frame, home };
 };

@@ -4,7 +4,14 @@ export const de: SiteCopy = {
   chrome: {
     brand: "Omar Abdo",
     skipLink: "Zum Inhalt springen",
-    nav: { label: "Hauptmenü", work: "Arbeiten", projects: "Projekte", contact: "Kontakt" },
+    nav: {
+      label: "Hauptmenü",
+      work: "Arbeiten",
+      projects: "Projekte",
+      writing: "Artikel",
+      cv: "Lebenslauf",
+      contact: "Kontakt",
+    },
     languageLabel: "Sprache",
     role: "Senior Software Engineer",
     city: "Berlin",
@@ -104,7 +111,7 @@ export const de: SiteCopy = {
     },
     projects: {
       heading: "Eigene Projekte",
-      linkLabel: "Code auf GitHub",
+      linkLabel: "Fallstudie (Englisch)",
       entries: {
         crystal: {
           tagline: "Ein Raft-Key-Value-Store in Go",
@@ -125,10 +132,10 @@ export const de: SiteCopy = {
           proof: "52 von 52 Umgehungen erkannt",
         },
         luqman: {
-          tagline: "Deep Learning auf Marktdaten",
+          tagline: "Signale, die sich erst beweisen müssen",
           summary:
-            "LSTM-, GRU-, CNN- und Attention-Modelle auf einer Pipeline, die Marktdaten in Trainingssequenzen umwandelt.",
-          proof: "LSTM, GRU, CNN",
+            "Ein Forschungs-Framework für Marktdaten, in dem jedes Merkmal denselben Out-of-Sample-Test auf acht Aktien bestehen muss, bevor ein Modell es nutzen darf.",
+          proof: "8 Aktien, Walk-Forward",
         },
       },
     },
@@ -138,5 +145,6 @@ export const de: SiteCopy = {
       cvPdf: "Lebenslauf (PDF)",
       elsewhere: "Profile",
     },
+    writing: { heading: "Artikel", allLink: "Alle Artikel", languageNote: "Auf Englisch" },
   },
 };

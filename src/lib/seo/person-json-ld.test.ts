@@ -26,8 +26,11 @@ test("describes the person for search engines", () => {
   });
 });
 
-test("serialised JSON-LD cannot close its script tag", () => {
-  expect(serializeJsonLd({ name: "</script><script>alert(1)</script>" })).not.toContain(
-    "</script>",
-  );
+test("serialised JSON-LD is a list of documents that cannot close its script tag", () => {
+  const serialized = serializeJsonLd([
+    { name: "</script><script>alert(1)</script>" },
+    { name: "b" },
+  ]);
+  expect(serialized).not.toContain("</script>");
+  expect(JSON.parse(serialized)).toHaveLength(2);
 });

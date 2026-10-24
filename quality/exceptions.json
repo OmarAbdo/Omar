@@ -10,6 +10,11 @@
       "rule": "sonarjs/no-os-command-from-path",
       "files": ["quality/scripts/change-coupling.ts"],
       "reason": "The history check runs git from PATH by design, locally and in CI; it takes no user input."
+    },
+    {
+      "rule": "quality/message-chain",
+      "files": ["src/content.config.ts"],
+      "reason": "Zod's schema builder is fluent: every call returns the same schema object, so z.number().int().positive() walks through nothing."
     }
   ],
   "structure": [],

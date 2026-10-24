@@ -51,12 +51,22 @@ export interface HomeCopy {
   readonly work: ListSectionCopy<WorkId, WorkEntryCopy>;
   readonly projects: ListSectionCopy<ProjectId, ProjectEntryCopy> & { readonly linkLabel: string };
   readonly contact: ContactCopy;
+  readonly writing: WritingTeaserCopy;
 }
 
-interface NavCopy {
+export interface WritingTeaserCopy {
+  readonly heading: string;
+  readonly allLink: string;
+  /** Shown where the articles are in another language than the page. */
+  readonly languageNote: string | null;
+}
+
+export interface NavCopy {
   readonly label: string;
   readonly work: string;
   readonly projects: string;
+  readonly writing: string;
+  readonly cv: string;
   readonly contact: string;
 }
 

@@ -2,7 +2,7 @@
   <defs>
     <style>
       .axis{stroke:#9aa0aa;stroke-width:1.5;}
-      .elect{fill:#d4a24e;opacity:0.85;}
+      .elect{fill:#ff4f00;opacity:0.85;}
       .normal{fill:#cfe3d6;stroke:#79b18c;}
       .split{fill:#f0d3d3;stroke:#c98a8a;}
       .t{fill:#1a1c22;}

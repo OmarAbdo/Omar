@@ -4,7 +4,14 @@ export const ar: SiteCopy = {
   chrome: {
     brand: "عمر عبده",
     skipLink: "انتقل إلى المحتوى",
-    nav: { label: "القائمة الرئيسية", work: "الأعمال", projects: "المشاريع", contact: "تواصل" },
+    nav: {
+      label: "القائمة الرئيسية",
+      work: "الأعمال",
+      projects: "المشاريع",
+      writing: "مقالات",
+      cv: "السيرة الذاتية",
+      contact: "تواصل",
+    },
     languageLabel: "اللغة",
     role: "مهندس برمجيات أول",
     city: "برلين",
@@ -99,7 +106,7 @@ export const ar: SiteCopy = {
     },
     projects: {
       heading: "مشاريعي",
-      linkLabel: "الكود على GitHub",
+      linkLabel: "دراسة الحالة (بالإنجليزية)",
       entries: {
         crystal: {
           tagline: "مخزن مفتاح وقيمة بخوارزمية Raft بلغة Go",
@@ -120,10 +127,10 @@ export const ar: SiteCopy = {
           proof: "رصد 52 من 52 محاولة تحايل",
         },
         luqman: {
-          tagline: "التعلم العميق على بيانات السوق",
+          tagline: "إشارات يجب أن تثبت نفسها أولًا",
           summary:
-            "نماذج LSTM وGRU وCNN ونماذج الانتباه على خط معالجة يحوّل بيانات السوق إلى تسلسلات للتدريب.",
-          proof: "LSTM، GRU، CNN",
+            "إطار بحثي لبيانات السوق يجب أن تجتاز فيه كل خاصية الاختبار نفسه على ثمانية أسهم خارج عينة التدريب قبل أن يستخدمها أي نموذج.",
+          proof: "8 أسهم، تقييم متدرج عبر الزمن",
         },
       },
     },
@@ -133,5 +140,6 @@ export const ar: SiteCopy = {
       cvPdf: "السيرة الذاتية (PDF)",
       elsewhere: "روابط",
     },
+    writing: { heading: "مقالات", allLink: "كل المقالات", languageNote: "بالإنجليزية" },
   },
 };
