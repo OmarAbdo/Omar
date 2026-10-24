@@ -144,6 +144,11 @@ export const en: SiteCopy = {
       cvPdf: "CV (PDF)",
       elsewhere: "Elsewhere",
     },
-    writing: { heading: "Writing", allLink: "All articles", languageNote: null },
+    writing: {
+      heading: "Writing",
+      allLink: "All articles",
+      minutes: "min read",
+      languageNote: null,
+    },
   },
 };

@@ -146,6 +146,11 @@ export const de: SiteCopy = {
       cvPdf: "Lebenslauf (PDF)",
       elsewhere: "Profile",
     },
-    writing: { heading: "Artikel", allLink: "Alle Artikel", languageNote: "Auf Englisch" },
+    writing: {
+      heading: "Artikel",
+      allLink: "Alle Artikel",
+      minutes: "Min. Lesezeit",
+      languageNote: "Auf Englisch",
+    },
   },
 };

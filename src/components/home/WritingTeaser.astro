@@ -2,7 +2,7 @@
 import ArticleList from "../writing/ArticleList.astro";
 import type { WritingTeaserCopy } from "../../content/copy/types.ts";
 import type { ArticleListItem } from "../../content/pages/article-list.ts";
-import { WRITING_COPY, WRITING_PATH } from "../../content/pages/writing-pages.ts";
+import { WRITING_PATH } from "../../content/pages/writing-pages.ts";
 import type { Locale } from "../../lib/i18n/locale.ts";
 
 interface Props {
@@ -21,7 +21,7 @@ const { writing, items, locale } = Astro.props;
     </h2>
     {writing.languageNote !== null && <span class="note">{writing.languageNote}</span>}
   </div>
-  <ArticleList items={items} locale={locale} minutesLabel={WRITING_COPY.readingTime} />
+  <ArticleList items={items} locale={locale} minutesLabel={writing.minutes} />
   <a class="all underline" href={WRITING_PATH} hreflang="en">
     {writing.allLink} →
   </a>

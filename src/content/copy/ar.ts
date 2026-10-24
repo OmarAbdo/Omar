@@ -141,6 +141,11 @@ export const ar: SiteCopy = {
       cvPdf: "السيرة الذاتية (PDF)",
       elsewhere: "روابط",
     },
-    writing: { heading: "مقالات", allLink: "كل المقالات", languageNote: "بالإنجليزية" },
+    writing: {
+      heading: "مقالات",
+      allLink: "كل المقالات",
+      minutes: "دقائق قراءة",
+      languageNote: "بالإنجليزية",
+    },
   },
 };

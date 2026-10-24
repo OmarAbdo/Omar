@@ -57,6 +57,7 @@ export interface HomeCopy {
 export interface WritingTeaserCopy {
   readonly heading: string;
   readonly allLink: string;
+  readonly minutes: string;
   /** Shown where the articles are in another language than the page. */
   readonly languageNote: string | null;
 }
