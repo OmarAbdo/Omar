@@ -1,0 +1,17 @@
+{
+  "$comment": "The only way to relax a quality rule. Every entry needs a reason, and Omar reviews every change to this file. Inline eslint-disable comments are banned.",
+  "eslint": [
+    {
+      "rule": "import-x/max-dependencies",
+      "files": ["eslint.config.ts"],
+      "reason": "The lint config is where every plugin is wired together; one import per plugin is the point of the file."
+    },
+    {
+      "rule": "sonarjs/no-os-command-from-path",
+      "files": ["quality/scripts/change-coupling.ts"],
+      "reason": "The history check runs git from PATH by design, locally and in CI; it takes no user input."
+    }
+  ],
+  "structure": [],
+  "history": []
+}
