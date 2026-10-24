@@ -1,0 +1,43 @@
+---
+import { buildNotFoundFrame, NOT_FOUND_COPY } from "../content/pages/not-found-page.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LOCALE_META, LOCALES } from "../lib/i18n/locale.ts";
+import { localizePath } from "../lib/i18n/paths.ts";
+import { parseSitePath } from "../lib/url/site-path.ts";
+
+const homes = LOCALES.map((code) => ({
+  code,
+  href: localizePath(code, parseSitePath("/")),
+  label: LOCALE_META[code].nativeName,
+}));
+---
+
+<BaseLayout frame={buildNotFoundFrame()}>
+  <section class="section">
+    <h1 class="section-title">{NOT_FOUND_COPY.heading}</h1>
+    <p>{NOT_FOUND_COPY.body}</p>
+    <ul class="ruled-list homes">
+      {homes.map((home) => (
+        <li>
+          <a href={home.href} lang={home.code} hreflang={home.code}>
+            {home.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .homes {
+    margin-block-start: 28px;
+    max-width: 420px;
+  }
+
+  .homes a {
+    display: block;
+    padding-block: 14px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+</style>

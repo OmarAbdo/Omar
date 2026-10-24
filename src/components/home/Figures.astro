@@ -1,0 +1,49 @@
+---
+import type { FigureCopy } from "../../content/copy/types.ts";
+
+interface Props {
+  readonly figures: { readonly label: string; readonly entries: readonly FigureCopy[] };
+}
+
+const { label, entries } = Astro.props.figures;
+---
+
+<section class="figures" aria-label={label}>
+  {entries.map((entry) => (
+    <div class="cell">
+      <p class="figure ltr-island">{entry.figure}</p>
+      <p class="caption">{entry.caption}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+
+  .cell {
+    background: var(--paper);
+    padding: 28px var(--gutter) 32px;
+  }
+
+  .figure {
+    font-size: clamp(56px, 6vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    font-stretch: 125%;
+  }
+
+  .caption {
+    margin-block-start: 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 28em;
+  }
+</style>

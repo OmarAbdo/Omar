@@ -1,0 +1,85 @@
+---
+import type { ListSectionCopy, WorkEntryCopy } from "../../content/copy/types.ts";
+import { WORK_IDS, WORK_YEARS, type WorkId } from "../../content/work.ts";
+
+interface Props {
+  readonly work: ListSectionCopy<WorkId, WorkEntryCopy>;
+}
+
+const { work } = Astro.props;
+const rows = WORK_IDS.map((id, position) => ({
+  number: String(position + 1).padStart(2, "0"),
+  years: WORK_YEARS[id],
+  entry: work.entries[id],
+}));
+---
+
+<section id="work" class="section" aria-labelledby="work-title">
+  <h2 id="work-title" class="section-title">
+    {work.heading}
+  </h2>
+  <ol class="ruled-list">
+    {rows.map((row) => (
+      <li class="row">
+        <span class="number ltr-island">{row.number}</span>
+        <span class="org">
+          {row.entry.org}
+          <span class="place">{row.entry.place}</span>
+        </span>
+        <span class="what">
+          {row.entry.what}
+          <span class="note">{row.entry.note}</span>
+        </span>
+        <span class="years ltr-island">{row.years}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 24px;
+    padding-block: 20px;
+  }
+
+  .number {
+    flex: 0 0 40px;
+    font-size: 14px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .org {
+    flex: 1 1 200px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .what {
+    flex: 2 1 380px;
+    min-width: 0;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .place,
+  .note {
+    display: block;
+    margin-block-start: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .years {
+    flex: 0 0 110px;
+    text-align: end;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

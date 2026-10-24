@@ -1,0 +1,94 @@
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { parseSitePath, type SitePath } from "../../src/lib/url/site-path.ts";
+import { readLocaleOfPath, SITE_PAGES } from "./site-pages.ts";
+
+const SITE = "https://omar-abdo.com";
+
+const readAttributes = async (
+  page: Page,
+  selector: string,
+  attribute: string,
+): Promise<readonly string[]> =>
+  page
+    .locator(selector)
+    .evaluateAll(
+      (elements, name) => elements.map((element) => element.getAttribute(name) ?? ""),
+      attribute,
+    );
+
+const isJson = (text: string): boolean => {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const readStatus = async (
+  request: APIRequestContext,
+  href: SitePath,
+): Promise<{ href: SitePath; status: number }> => ({
+  href,
+  status: (await request.get(href)).status(),
+});
+
+const readMeta = async (page: Page, selector: string, attribute: string): Promise<string> =>
+  (await page.locator(selector).getAttribute(attribute)) ?? "";
+
+test("the sitemap lists every language of the home page", () => {
+  expect(SITE_PAGES).toEqual(expect.arrayContaining(["/", "/de/", "/ar/"]));
+});
+
+SITE_PAGES.forEach((path) => {
+  test(`${path} is complete for search engines`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    const locale = readLocaleOfPath(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect((await page.title()).length).toBeLessThanOrEqual(60);
+    const description = await readMeta(page, 'meta[name="description"]', "content");
+    expect(description.length).toBeGreaterThanOrEqual(70);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(await readMeta(page, 'link[rel="canonical"]', "href")).toBe(`${SITE}${path}`);
+    expect(await readMeta(page, 'meta[property="og:url"]', "content")).toBe(`${SITE}${path}`);
+    const hreflangs = await readAttributes(page, 'link[rel="alternate"][hreflang]', "hreflang");
+    expect(hreflangs.toSorted((first, second) => first.localeCompare(second))).toEqual([
+      "ar",
+      "de",
+      "en",
+      "x-default",
+    ]);
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(isJson(jsonLd ?? "")).toBe(true);
+  });
+
+  test(`${path} links only to pages that exist`, async ({ page, request }) => {
+    await page.goto(path);
+    const hrefs = await readAttributes(page, 'a[href^="/"]', "href");
+    const targets = [...new Set(hrefs.map((href) => parseSitePath(href.split("#")[0] ?? "")))];
+    const statuses = await Promise.all(targets.map(async (href) => readStatus(request, href)));
+    expect(statuses.filter((entry) => entry.status !== 200)).toEqual([]);
+  });
+});
+
+test("titles and descriptions are unique across pages", async ({ page }) => {
+  const heads = await SITE_PAGES.reduce<Promise<readonly string[]>>(async (earlier, path) => {
+    const collected = await earlier;
+    await page.goto(path);
+    return [
+      ...collected,
+      await page.title(),
+      await readMeta(page, 'meta[name="description"]', "content"),
+    ];
+  }, Promise.resolve([]));
+  expect(new Set(heads).size).toBe(heads.length);
+});
+
+test("unknown pages answer 404 and are not indexed", async ({ page }) => {
+  const response = await page.goto("/this-page-does-not-exist/");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+});

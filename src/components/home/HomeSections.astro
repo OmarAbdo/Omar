@@ -1,0 +1,21 @@
+---
+import type { HomeCopy } from "../../content/copy/types.ts";
+import ContactBlock from "./ContactBlock.astro";
+import Figures from "./Figures.astro";
+import Hero from "./Hero.astro";
+import ProjectIndex from "./ProjectIndex.astro";
+import WorkIndex from "./WorkIndex.astro";
+
+interface Props {
+  readonly home: HomeCopy;
+  readonly showWhatsApp: boolean;
+}
+
+const { home, showWhatsApp } = Astro.props;
+---
+
+<Hero hero={home.hero} />
+<Figures figures={home.figures} />
+<WorkIndex work={home.work} />
+<ProjectIndex projects={home.projects} />
+<ContactBlock contact={home.contact} showWhatsApp={showWhatsApp} />

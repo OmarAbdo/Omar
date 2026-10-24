@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+import HomeSections from "../../components/home/HomeSections.astro";
+import { buildHomePage } from "../../content/pages/home-page.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { LOCALES } from "../../lib/i18n/locale.ts";
+import { resolveLocaleParam, toLocaleParam } from "../../lib/i18n/paths.ts";
+
+export const getStaticPaths = (() =>
+  LOCALES.map((locale) => ({
+    params: { locale: toLocaleParam(locale) },
+  }))) satisfies GetStaticPaths;
+
+const locale = resolveLocaleParam(Astro.params.locale);
+const page = buildHomePage(locale);
+---
+
+<BaseLayout frame={page.frame}>
+  <HomeSections home={page.home} showWhatsApp={locale === "ar"} />
+</BaseLayout>

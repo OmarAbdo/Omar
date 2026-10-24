@@ -1,0 +1,102 @@
+---
+import type { PageFrame } from "../../content/pages/page-frame.ts";
+import { LOCALE_META, LOCALES } from "../../lib/i18n/locale.ts";
+import { localizePath } from "../../lib/i18n/paths.ts";
+import { parseSitePath } from "../../lib/url/site-path.ts";
+
+interface Props {
+  readonly frame: PageFrame;
+}
+
+const { locale, path, chrome } = Astro.props.frame;
+const homePath = localizePath(locale, parseSitePath("/"));
+const sections = [
+  { anchor: "work", label: chrome.nav.work },
+  { anchor: "projects", label: chrome.nav.projects },
+  { anchor: "contact", label: chrome.nav.contact },
+];
+const languages = LOCALES.map((code) => ({
+  code,
+  href: localizePath(code, path),
+  label: LOCALE_META[code].shortLabel,
+  current: code === locale ? ("page" as const) : undefined,
+}));
+---
+
+<header class="site-header">
+  <a class="brand" href={homePath}>
+    {chrome.brand}
+  </a>
+  <span class="role">
+    {chrome.role}, {chrome.city}
+  </span>
+  <nav class="sections" aria-label={chrome.nav.label}>
+    {sections.map((section) => (
+      <a href={`${homePath}#${section.anchor}`}>{section.label}</a>
+    ))}
+  </nav>
+  <nav class="languages" aria-label={chrome.languageLabel}>
+    {languages.map((language) => (
+      <a
+        href={language.href}
+        hreflang={language.code}
+        lang={language.code}
+        aria-current={language.current}
+      >
+        {language.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 28px;
+    padding: 6px var(--gutter);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 15px;
+    padding-block: 12px;
+  }
+
+  .role {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  nav a {
+    padding-block: 13px;
+  }
+
+  .languages a {
+    color: var(--muted);
+  }
+
+  .languages a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  @media (max-width: 720px) {
+    .role {
+      display: none;
+    }
+  }
+</style>

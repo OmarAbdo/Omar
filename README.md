@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# omar-abdo.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Omar Abdo's site, in English (`/`), German (`/de/`) and Arabic (`/ar/`, right to left). Static
+HTML built with Astro and served by Netlify; no client-side JavaScript on content pages.
 
-Currently, two official plugins are available:
+## Layout
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Path                              | What lives there                                                                                                |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src/lib/`                        | Pure logic: locales, paths, SEO head, JSON-LD, branded types. No Astro, no copy.                                |
+| `src/content/`                    | Copy per language (`copy/en.ts`, `de.ts`, `ar.ts`), work and project data, page models.                         |
+| `src/components/`, `src/layouts/` | Astro views.                                                                                                    |
+| `src/pages/`                      | Routes. `[...locale]` renders each page once per language.                                                      |
+| `quality/`                        | The quality gates: custom lint rules, structure and history checks. See [quality/README.md](quality/README.md). |
+| `tests/e2e/`                      | Playwright: SEO completeness, links, layout and accessibility for every page in the sitemap.                    |
 
-## Expanding the ESLint configuration
+## Commands
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```sh
+npm run dev        # local server
+npm run build      # static site in dist/
+npm run quality    # lint, types, dead code, duplication, structure, unit tests
+npm run test:e2e   # after a build: SEO, links, layout, WCAG 2.2 AA
 ```
-
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
-# Omar
-My Personal website
