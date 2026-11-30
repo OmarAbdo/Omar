@@ -31,3 +31,16 @@ test("an English-only page has no other Open Graph locales", () => {
   expect(head.alternates.map((alternate) => alternate.hreflang)).toEqual(["en", "x-default"]);
   expect(head.ogAlternateLocales).toEqual([]);
 });
+
+test("each page gets its own share image, named after its path", () => {
+  const readImageOf = (locale: "en" | "de", path: string): string =>
+    buildPageHead(
+      { locale, path: parseSitePath(path), title: "T", description: "D", locales: ["en", "de"] },
+      site,
+    ).ogImageUrl;
+  expect(readImageOf("en", "/")).toBe("https://omar-abdo.com/og/home.png");
+  expect(readImageOf("de", "/")).toBe("https://omar-abdo.com/og/de.png");
+  expect(readImageOf("en", "/writing/go-concurrency/")).toBe(
+    "https://omar-abdo.com/og/writing-go-concurrency.png",
+  );
+});

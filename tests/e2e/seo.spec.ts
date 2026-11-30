@@ -42,7 +42,7 @@ test("the sitemap lists every language of the home page", () => {
 });
 
 SITE_PAGES.forEach((path) => {
-  test(`${path} is complete for search engines`, async ({ page }) => {
+  test(`${path} is complete for search engines`, async ({ page, request }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     const locale = readLocaleOfPath(path);
@@ -55,6 +55,11 @@ SITE_PAGES.forEach((path) => {
     expect(description.length).toBeLessThanOrEqual(160);
     expect(await readMeta(page, 'link[rel="canonical"]', "href")).toBe(`${SITE}${path}`);
     expect(await readMeta(page, 'meta[property="og:url"]', "content")).toBe(`${SITE}${path}`);
+    const ogImage = new URL(await readMeta(page, 'meta[property="og:image"]', "content"));
+    expect(ogImage.origin).toBe(SITE);
+    const image = await request.get(ogImage.pathname);
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/png");
     const hreflangs = await readAttributes(page, 'link[rel="alternate"][hreflang]', "hreflang");
     expect(hreflangs).toEqual(expect.arrayContaining([locale, "x-default"]));
     const alternateUrls = await readAttributes(page, 'link[rel="alternate"][hreflang]', "href");

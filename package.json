@@ -21,6 +21,7 @@
     "quality:history": "node quality/scripts/change-coupling.ts",
     "quality": "npm run lint && npm run typecheck && npm run quality:dead && npm run quality:dupes && npm run quality:structure && npm run quality:voice && npm test",
     "cv:pdf": "node tools/cv-pdf.ts",
+    "og:images": "node tools/og-images.ts",
     "quality:voice": "node quality/scripts/voice.ts"
   },
   "dependencies": {

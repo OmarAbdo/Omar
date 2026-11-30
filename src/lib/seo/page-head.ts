@@ -22,15 +22,27 @@ export interface PageHead {
   readonly alternates: readonly Alternate[];
   readonly ogLocale: string;
   readonly ogAlternateLocales: readonly string[];
+  readonly ogImageUrl: AbsoluteUrl;
 }
 
-export const buildPageHead = (input: PageHeadInput, site: AbsoluteUrl): PageHead => ({
-  title: input.title,
-  description: input.description,
-  canonicalUrl: parseAbsoluteUrl(new URL(localizePath(input.locale, input.path), site).href),
-  alternates: listAlternates(input.path, site, input.locales),
-  ogLocale: LOCALE_META[input.locale].ogLocale,
-  ogAlternateLocales: input.locales
-    .filter((locale) => locale !== input.locale)
-    .map((locale) => LOCALE_META[locale].ogLocale),
-});
+/** Share images live in public/og/, one per page: `/de/` is `de.png`, `/` is `home.png`. */
+const toOgImagePath = (localizedPath: SitePath): string =>
+  `/og/${localizedPath.split("/").filter(Boolean).join("-") || "home"}.png`;
+
+const toAbsolute = (path: string, site: AbsoluteUrl): AbsoluteUrl =>
+  parseAbsoluteUrl(new URL(path, site).href);
+
+export const buildPageHead = (input: PageHeadInput, site: AbsoluteUrl): PageHead => {
+  const localizedPath = localizePath(input.locale, input.path);
+  return {
+    title: input.title,
+    description: input.description,
+    canonicalUrl: toAbsolute(localizedPath, site),
+    alternates: listAlternates(input.path, site, input.locales),
+    ogLocale: LOCALE_META[input.locale].ogLocale,
+    ogAlternateLocales: input.locales
+      .filter((locale) => locale !== input.locale)
+      .map((locale) => LOCALE_META[locale].ogLocale),
+    ogImageUrl: toAbsolute(toOgImagePath(localizedPath), site),
+  };
+};

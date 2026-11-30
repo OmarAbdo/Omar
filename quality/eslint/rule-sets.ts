@@ -1,6 +1,7 @@
 /**
  * The rule tables behind eslint.config.ts. Every limit maps to a Fowler smell or a SOLID
- * principle; quality/README.md has the map. Loosening any of them goes through Omar (CODEOWNERS).
+ * principle; quality/README.md has the map. Loosening any of them goes through Omar: CI has to pass
+ * and he merges by hand.
  */
 
 import type { Linter } from "eslint";
