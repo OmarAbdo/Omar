@@ -1,0 +1,128 @@
+---
+import { CASE_STUDY_COPY } from "../../content/pages/case-study-pages.ts";
+import type { SitePath } from "../../lib/url/site-path.ts";
+import type { AbsoluteUrl } from "../../lib/url/absolute-url.ts";
+
+interface Fact {
+  readonly label: string;
+  readonly value: string;
+}
+
+interface Props {
+  readonly name: string;
+  readonly tagline: string;
+  readonly facts: readonly Fact[];
+  readonly repoUrl: AbsoluteUrl;
+  readonly backPath: SitePath;
+}
+
+const { name, tagline, facts, repoUrl, backPath } = Astro.props;
+---
+
+<article class="case-study">
+  <header class="head">
+    <a class="back" href={backPath}>
+      ← {CASE_STUDY_COPY.back}
+    </a>
+    <p class="label">{CASE_STUDY_COPY.label}</p>
+    <h1 class="title">
+      {name}
+      <span class="dot" aria-hidden="true">
+        .
+      </span>
+    </h1>
+    <p class="lead">{tagline}</p>
+  </header>
+  <dl class="facts">
+    {facts.map((fact) => (
+      <div>
+        <dt>{fact.label}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))}
+    <div>
+      <dt>{CASE_STUDY_COPY.code}</dt>
+      <dd>
+        <a class="underline" href={repoUrl}>
+          {repoUrl.replace("https://", "")} ↗
+        </a>
+      </dd>
+    </div>
+  </dl>
+  <div class="prose">
+    <slot />
+  </div>
+</article>
+
+<style>
+  .case-study {
+    padding: 48px var(--gutter) 88px;
+  }
+
+  .back {
+    display: inline-block;
+    padding-block: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .label {
+    margin-block-start: 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--signal-text);
+  }
+
+  .title {
+    margin-block-start: 6px;
+    font-size: clamp(56px, 10vw, 136px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+    font-stretch: 125%;
+  }
+
+  .dot {
+    color: var(--signal);
+  }
+
+  .lead {
+    max-width: 22em;
+    margin-block-start: 24px;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    margin-block: 40px 8px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+
+  .facts div {
+    padding: 16px;
+    background: var(--paper);
+  }
+
+  dt {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .prose {
+    max-width: 720px;
+  }
+</style>

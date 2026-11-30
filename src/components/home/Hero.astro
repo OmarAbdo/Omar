@@ -1,0 +1,108 @@
+---
+import type { HeroCopy } from "../../content/copy/types.ts";
+import { CONTACT } from "../../content/site/profile.ts";
+
+interface Props {
+  readonly hero: HeroCopy;
+}
+
+const { hero } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <h1 id="hero-name" class="name">
+    {hero.name}
+    <span class="dot" aria-hidden="true">
+      .
+    </span>
+  </h1>
+  <div class="intro">
+    <p class="statement">{hero.statement}</p>
+    <div class="aside">
+      <p class="summary">{hero.summary}</p>
+      <p class="actions">
+        <a class="underline" href={`mailto:${CONTACT.email}`}>
+          {hero.emailCta} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="underline" href={CONTACT.cvPath}>
+          {hero.cvCta} <span aria-hidden="true">↓</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 48px var(--gutter) 56px;
+  }
+
+  .name {
+    font-size: clamp(56px, 13.5vw, 188px);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+    font-stretch: 125%;
+  }
+
+  .dot {
+    color: var(--signal);
+  }
+
+  .intro {
+    margin-block-start: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 32px 64px;
+  }
+
+  .statement {
+    flex: 999 1 520px;
+    min-width: 0;
+    max-width: 15em;
+    font-size: clamp(28px, 3.4vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+
+  .aside {
+    flex: 1 1 280px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .summary {
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-weight: 700;
+  }
+
+  .actions a {
+    padding-block: 10px;
+  }
+
+  :global(html[lang="ar"]) .name {
+    letter-spacing: 0;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  :global(html[lang="ar"]) .statement {
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  :global(html[lang="ar"]) .summary {
+    line-height: 1.9;
+  }
+</style>

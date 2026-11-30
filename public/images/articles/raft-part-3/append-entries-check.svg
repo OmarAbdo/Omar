@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The AppendEntries consistency check. The leader sends the index and term of the entry immediately preceding the new entries. If the follower's log does not contain a matching entry at that position, it rejects the request, and the leader decrements and retries until the logs converge.">
   <defs>
-    <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#d4a24e"/></marker>
+    <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#ff4f00"/></marker>
     <marker id="rej" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#c98a8a"/></marker>
     <style>
       .cell{fill:#ffffff;stroke:#d1d5db;stroke-width:1.2;}
       .match{fill:#ecf6ef;stroke:#79b18c;stroke-width:1.4;}
-      .new{fill:#fbf4e6;stroke:#d4a24e;stroke-width:1.4;}
+      .new{fill:#fbf4e6;stroke:#ff4f00;stroke-width:1.4;}
       .bad{fill:#f7ecec;stroke:#c98a8a;stroke-width:1.4;}
       .t{fill:#1a1c22;}
       .m{fill:#6b7280;}
       .lbl{fill:#1a1c22;font-weight:700;}
-      .flow{stroke:#d4a24e;stroke-width:1.8;fill:none;}
+      .flow{stroke:#ff4f00;stroke-width:1.8;fill:none;}
       .reject{stroke:#c98a8a;stroke-width:1.8;fill:none;}
       @media (prefers-color-scheme: dark){
         .cell{fill:#0f1116;stroke:#2a2d35;}
         .match{fill:#12251a;stroke:#2f6b47;}
-        .new{fill:#221c10;stroke:#d4a24e;}
+        .new{fill:#221c10;stroke:#ff4f00;}
         .bad{fill:#2a1414;stroke:#7a3b3b;}
         .t{fill:#e8e8ea;}.m{fill:#9aa0aa;}.lbl{fill:#e8e8ea;}
       }

@@ -1,0 +1,32 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import ArticleView from "../../components/writing/ArticleView.astro";
+import { listSeriesParts, toArticleItem } from "../../content/pages/article-entries.ts";
+import { buildArticleFrame } from "../../content/pages/writing-pages.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { parseSlug } from "../../lib/types/slug.ts";
+import type { ArticleListItem } from "../../content/pages/article-list.ts";
+
+interface Props {
+  readonly entry: CollectionEntry<"writing">;
+  readonly seriesParts: readonly ArticleListItem[];
+}
+
+export const getStaticPaths = async () => {
+  const entries = await getCollection("writing");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, seriesParts: listSeriesParts(entries, entry) },
+  }));
+};
+
+const { entry, seriesParts } = Astro.props;
+const { Content } = await render(entry);
+const item = toArticleItem(entry);
+---
+
+<BaseLayout frame={buildArticleFrame(entry.data, parseSlug(entry.id))}>
+  <ArticleView item={item} seriesParts={seriesParts} currentPath={item.href}>
+    <Content />
+  </ArticleView>
+</BaseLayout>

@@ -1,0 +1,8 @@
+{
+  "threshold": 2,
+  "minTokens": 50,
+  "format": ["typescript", "astro"],
+  "ignore": ["**/*.test.ts", "quality/fixtures/**", "**/node_modules/**"],
+  "reporters": ["console"],
+  "exitCode": 1
+}

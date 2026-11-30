@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+.astro
+test-results
+playwright-report
+reports
+.stryker-tmp
 
 # Editor directories and files
 .vscode/*
@@ -22,8 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-/src/components/tailwind
 
 # Reference PDFs at repo root (the served copy lives in public/)
 /Omar Abdou CV.pdf

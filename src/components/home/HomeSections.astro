@@ -1,0 +1,26 @@
+---
+import type { HomeCopy } from "../../content/copy/types.ts";
+import type { ArticleListItem } from "../../content/pages/article-list.ts";
+import type { Locale } from "../../lib/i18n/locale.ts";
+import ContactBlock from "./ContactBlock.astro";
+import Figures from "./Figures.astro";
+import Hero from "./Hero.astro";
+import ProjectIndex from "./ProjectIndex.astro";
+import WorkIndex from "./WorkIndex.astro";
+import WritingTeaser from "./WritingTeaser.astro";
+
+interface Props {
+  readonly home: HomeCopy;
+  readonly locale: Locale;
+  readonly articles: readonly ArticleListItem[];
+}
+
+const { home, locale, articles } = Astro.props;
+---
+
+<Hero hero={home.hero} />
+<Figures figures={home.figures} />
+<WorkIndex work={home.work} />
+<ProjectIndex projects={home.projects} />
+<WritingTeaser writing={home.writing} items={articles} locale={locale} />
+<ContactBlock contact={home.contact} showWhatsApp={locale === "ar"} />

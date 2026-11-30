@@ -1,0 +1,45 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import CaseStudyView from "../../components/projects/CaseStudyView.astro";
+import {
+  buildCaseStudyFrame,
+  CASE_STUDY_COPY,
+  readTagline,
+} from "../../content/pages/case-study-pages.ts";
+import { isProjectId, PROJECT_FACTS } from "../../content/projects.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { parseSitePath } from "../../lib/url/site-path.ts";
+
+interface Props {
+  readonly entry: CollectionEntry<"caseStudies">;
+}
+
+export const getStaticPaths = async () =>
+  (await getCollection("caseStudies")).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+
+const { entry } = Astro.props;
+if (!isProjectId(entry.id)) throw new Error(`Case study without a project: ${entry.id}`);
+const id = entry.id;
+const { Content } = await render(entry);
+const facts = [
+  { label: CASE_STUDY_COPY.role, value: entry.data.role },
+  { label: CASE_STUDY_COPY.stack, value: PROJECT_FACTS[id].stack },
+  { label: CASE_STUDY_COPY.status, value: entry.data.status },
+  { label: CASE_STUDY_COPY.year, value: String(entry.data.year) },
+];
+---
+
+<BaseLayout frame={buildCaseStudyFrame(id, entry.data.description)}>
+  <CaseStudyView
+    name={PROJECT_FACTS[id].name}
+    tagline={readTagline(id)}
+    facts={facts}
+    repoUrl={PROJECT_FACTS[id].repoUrl}
+    backPath={parseSitePath("/#projects")}
+  >
+    <Content />
+  </CaseStudyView>
+</BaseLayout>

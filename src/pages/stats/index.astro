@@ -1,0 +1,111 @@
+---
+import { buildStatsFrame } from "../../content/pages/stats-page.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout frame={buildStatsFrame()}>
+  <section class="section stats">
+    <h1 class="section-title">Stats</h1>
+    <form id="stats-form" class="controls">
+      <label>
+        <span>Token</span>
+        <input
+          id="stats-token"
+          name="token"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+      </label>
+      <label>
+        <span>Period</span>
+        <select name="days">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>
+            Last 30 days
+          </option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </label>
+      <button type="submit">Show</button>
+    </form>
+    <div id="stats-output" aria-live="polite"></div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../../scripts/stats-dashboard.ts";
+</script>
+
+<style>
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+    margin-block-end: 32px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  button {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .stats :global(.stats-figures) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    margin-block-end: 32px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+
+  .stats :global(.stats-figures div) {
+    padding: 20px 16px;
+    background: var(--paper);
+  }
+
+  .stats :global(.stats-figures p) {
+    font-size: 48px;
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1;
+  }
+
+  .stats :global(section h2) {
+    margin-block: 28px 8px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .stats :global(section li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 8px;
+    border-block-start: 1px solid var(--rule);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+</style>

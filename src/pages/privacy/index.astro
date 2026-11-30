@@ -1,0 +1,20 @@
+---
+import { Content } from "../../content/legal/privacy.md";
+import { buildPrivacyFrame } from "../../content/pages/privacy-page.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout frame={buildPrivacyFrame()}>
+  <article class="section">
+    <h1 class="section-title">Privacy</h1>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 720px;
+  }
+</style>

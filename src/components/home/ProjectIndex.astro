@@ -1,0 +1,127 @@
+---
+import type { ListSectionCopy, ProjectEntryCopy } from "../../content/copy/types.ts";
+import { buildCaseStudyPath } from "../../content/pages/case-study-pages.ts";
+import { PROJECT_FACTS, PROJECT_IDS, type ProjectId } from "../../content/projects.ts";
+
+interface Props {
+  readonly projects: ListSectionCopy<ProjectId, ProjectEntryCopy> & { readonly linkLabel: string };
+}
+
+const { projects } = Astro.props;
+const cards = PROJECT_IDS.map((id) => ({
+  id,
+  facts: PROJECT_FACTS[id],
+  entry: projects.entries[id],
+  caseStudyPath: buildCaseStudyPath(id),
+}));
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="section-title">
+    {projects.heading}
+  </h2>
+  <ul class="grid">
+    {cards.map((card) => (
+      <li class="card">
+        <p class="top">
+          <a class="name ltr-island" href={card.caseStudyPath} hreflang="en">
+            {card.facts.name}
+          </a>
+          <span class="stack ltr-island">{card.facts.stack}</span>
+        </p>
+        <p class="tagline">{card.entry.tagline}</p>
+        <p class="summary">{card.entry.summary}</p>
+        <p class="bottom">
+          <span class="proof">{card.entry.proof}</span>
+          <span class="links">
+            <a class="underline" href={card.caseStudyPath} hreflang="en">
+              {projects.linkLabel} <span aria-hidden="true">→</span>
+            </a>
+            <a class="underline" href={card.facts.repoUrl}>
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </span>
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+
+  .card {
+    background: var(--paper);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .name {
+    font-size: 32px;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+  }
+
+  .stack {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .tagline {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .summary {
+    flex-grow: 1;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 14px;
+  }
+
+  .proof {
+    color: var(--signal-text);
+    font-weight: 600;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+
+  .bottom a {
+    font-weight: 600;
+    padding-block: 10px;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      padding-inline: 0;
+    }
+  }
+</style>

@@ -1,1 +1,16 @@
-/* /index.html 200
+# Old URLs from the React site. Kept so links and search results don't break.
+/articles/raft-part-1-why-consensus-is-hard /writing/raft-part-1-why-consensus-is-hard/ 301
+/articles/raft-part-2-leader-election /writing/raft-part-2-leader-election/ 301
+/articles/raft-part-3-log-replication-and-safety /writing/raft-part-3-log-replication-and-safety/ 301
+/articles/raft-part-4-building-crystal /writing/raft-part-4-building-crystal/ 301
+/articles/sql-acid-in-practice /writing/sql-acid-in-practice/ 301
+/articles/go-concurrency /writing/go-concurrency/ 301
+/articles/distributed-systems-tradeoffs /writing/distributed-systems-tradeoffs/ 301
+/articles/lstm-trading-intelligence /projects/luqman/ 301
+/articles /writing/ 301
+/articles/* /writing/ 301
+/prototypes/* / 301
+/projects /#projects 301
+/Omar-Abdou-CV.pdf /Omar-Abdo-CV.pdf 301
+
+# No catch-all: unknown paths get the real 404 page.

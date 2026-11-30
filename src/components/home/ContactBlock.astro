@@ -1,0 +1,86 @@
+---
+import type { ContactCopy } from "../../content/copy/types.ts";
+import { CONTACT } from "../../content/site/profile.ts";
+
+interface Props {
+  readonly contact: ContactCopy;
+  readonly showWhatsApp: boolean;
+}
+
+const { contact, showWhatsApp } = Astro.props;
+const links = [
+  { label: "LinkedIn", href: CONTACT.linkedinUrl, mark: "↗" },
+  { label: "GitHub", href: CONTACT.githubUrl, mark: "↗" },
+  ...(showWhatsApp ? [{ label: "WhatsApp", href: CONTACT.whatsappUrl, mark: "↗" }] : []),
+  { label: contact.cvPdf, href: CONTACT.cvPath, mark: "↓" },
+];
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="pitch">
+    <h2 id="contact-title" class="section-title">
+      {contact.heading}
+    </h2>
+    <p class="body">{contact.body}</p>
+    <a class="email ltr-island underline" href={`mailto:${CONTACT.email}`}>
+      {CONTACT.email}
+    </a>
+  </div>
+  <nav class="links" aria-label={contact.elsewhere}>
+    {links.map((link) => (
+      <a href={link.href}>
+        <span>{link.label}</span>
+        <span aria-hidden="true">{link.mark}</span>
+      </a>
+    ))}
+  </nav>
+</section>
+
+<style>
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px 64px;
+    padding: 72px var(--gutter) 88px;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .pitch {
+    flex: 999 1 520px;
+    min-width: 0;
+    max-width: 760px;
+  }
+
+  .body {
+    max-width: 34em;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .email {
+    display: inline-block;
+    margin-block-start: 28px;
+    font-size: clamp(20px, 2.6vw, 30px);
+    font-weight: 700;
+    color: var(--signal-text);
+  }
+
+  .links {
+    flex: 1 1 220px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 12px;
+    border-block-end: 1px solid var(--rule);
+    font-weight: 600;
+  }
+</style>

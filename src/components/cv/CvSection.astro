@@ -1,0 +1,72 @@
+---
+import type { CvEntry } from "../../content/cv.ts";
+
+interface Props {
+  readonly title: string;
+  readonly entries: readonly CvEntry[];
+}
+
+const { title, entries } = Astro.props;
+---
+
+<section class="cv-section">
+  <h2 class="cv-heading">{title}</h2>
+  <ol class="entries">
+    {entries.map((entry) => (
+      <li class="entry">
+        <p class="line">
+          <strong>{entry.heading}</strong>
+          <span class="period">{entry.period}</span>
+        </p>
+        <p class="where">
+          {entry.org}, {entry.place}
+        </p>
+        <ul class="points">
+          {entry.points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .entry {
+    padding-block: 16px;
+    border-block-start: 1px solid var(--rule);
+    break-inside: avoid;
+  }
+
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    font-size: 18px;
+  }
+
+  .period {
+    font-size: 14px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .where {
+    margin-block-start: 2px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .points {
+    margin-block-start: 8px;
+    padding-inline-start: 18px;
+    list-style: square;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .points li + li {
+    margin-block-start: 4px;
+  }
+</style>

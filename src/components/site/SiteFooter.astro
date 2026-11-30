@@ -1,0 +1,36 @@
+---
+import type { ChromeCopy } from "../../content/copy/types.ts";
+import { PRIVACY_PATH } from "../../content/pages/privacy-page.ts";
+
+interface Props {
+  readonly chrome: ChromeCopy;
+}
+
+const { chrome } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <span>
+    © {year} {chrome.brand}
+  </span>
+  <span>
+    {chrome.role} · {chrome.city}
+  </span>
+  <a href={PRIVACY_PATH} hreflang="en">
+    {chrome.privacy}
+  </a>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 24px var(--gutter) 40px;
+    border-block-start: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
